@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>91CARE Hospital Token Display</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 100vw;
+        height: 100vh;
+        font-family: "Gotham", sans-serif;
+        background-color: #f5f7ff !important;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      /* Updated header style */
+      header {
+        width: 100%;
+        background-color: #ffffff;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .logo {
+        background-color: #0030cc;
+        color: #ffffff;
+        padding: 8px 20px;
+      }
+
+      .logo h1 {
+        font-size: 34px;
+        font-weight: 800;
+        letter-spacing: 1px;
+      }
+
+      .datetime {
+        color: #083860;
+        font-size: 20px;
+        font-weight: 500;
+        padding-right: 20px;
+      }
+
+      .main-display {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+        text-align: center;
+        padding: 40px;
+        color: #083860;
+      }
+
+      .doctor-info {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .doctor-photo {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        border: 5px solid #083860;
+        background: whitesmoke;
+        background-size: cover;
+        background-position: center;
+        background-image: url("/doctor image.jpg");
+      }
+
+      .doctor-info h2 {
+        font-size: 32px;
+        font-weight: 700;
+        color: #001f4d;
+      }
+
+      .doctor-info p {
+        font-size: 24px;
+        font-weight: 600;
+        color: #0055cc;
+      }
+
+      .token-current {
+        background-color: #083860;
+        color: white;
+        padding: 50px 80px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      .token-current h3 {
+        /* font-size: 26px; */
+        font-size: 35px;
+        text-transform: uppercase;
+        opacity: 0.9;
+      }
+
+      .token-current .number {
+        font-size: 250px;
+        font-weight: 900;
+        line-height: 1;
+        margin-top: 10px;
+      }
+
+      .token-next {
+        background-color: #0055cc;
+        color: white;
+        padding: 30px 50px;
+        border-radius: 20px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .token-next h3 {
+        /* font-size: 22px; */
+        font-size: 35px;
+        text-transform: uppercase;
+        opacity: 0.9;
+      }
+
+      .token-next .number {
+        font-size: 170px;
+        font-weight: 800;
+        line-height: 1.1;
+        margin-top: 8px;
+      }
+
+      footer {
+        text-align: center;
+        background-color: #ffffff;
+        color: #083860;
+        font-size: 22px;
+        font-weight: 600;
+        padding: 15px;
+        border-top: 2px solid #083860;
+        letter-spacing: 0.5px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <h1>91.CARE</h1>
+      </div>
+      <div class="datetime" id="datetime"></div>
+    </header>
+
+    <section class="main-display">
+      <div class="doctor-info">
+        <div class="doctor-photo"></div>
+        <h2>Dr. Anitha Reddy</h2>
+        <p>General Surgeon</p>
+      </div>
+
+      <div class="token-current">
+        <h3>Current Token</h3>
+        <div class="number" id="currentToken">-</div>
+      </div>
+
+      <div class="token-next">
+        <h3>Next Token</h3>
+        <div class="number" id="nextToken">-</div>
+      </div>
+    </section>
+
+    <footer>Please wait for your token number.</footer>
+
+    <script>
+      function updateDateTime() {
+        const now = new Date();
+        const date = now.toLocaleDateString("en-IN", {
+          weekday: "long",
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        });
+        const time = now.toLocaleTimeString("en-US", {
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: true,
+        });
+        document.getElementById("datetime").textContent = `${date} | ${time}`;
+      }
+
+      setInterval(updateDateTime, 1000);
+      updateDateTime();
+
+      document.getElementById("currentToken").textContent =
+        localStorage.getItem("currentToken") || "-";
+      document.getElementById("nextToken").textContent =
+        localStorage.getItem("nextToken") || "-";
+    </script>
+  </body>
+</html>
