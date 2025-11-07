@@ -10,7 +10,6 @@
         padding: 0;
         box-sizing: border-box;
       }
-
       body {
         width: 100vw;
         height: 100vh;
@@ -20,8 +19,6 @@
         flex-direction: column;
         justify-content: space-between;
       }
-
-      /* Updated header style */
       header {
         width: 100%;
         background-color: #ffffff;
@@ -30,47 +27,46 @@
         align-items: center;
         box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
       }
-
       .logo {
         background-color: #0030cc;
         color: #ffffff;
         padding: 8px 20px;
       }
-
       .logo h1 {
         font-size: 34px;
         font-weight: 800;
         letter-spacing: 1px;
       }
-
       .datetime {
         color: #083860;
         font-size: 20px;
         font-weight: 500;
         padding-right: 20px;
+        text-align: right;
       }
-
       .main-display {
         flex: 1;
         display: flex;
         align-items: center;
         justify-content: space-evenly;
         text-align: center;
-        padding: 40px;
+        padding: 40px 60px;
         color: #083860;
+        flex-wrap: wrap;
+        gap: 30px;
       }
-
       .doctor-info {
         text-align: center;
         display: flex;
         flex-direction: column;
         align-items: center;
         gap: 15px;
+        flex: 1;
+        min-width: 250px;
       }
-
       .doctor-photo {
-        width: 150px;
-        height: 150px;
+        width: clamp(120px, 15vw, 180px);
+        height: clamp(120px, 15vw, 180px);
         border-radius: 50%;
         border: 5px solid #083860;
         background: whitesmoke;
@@ -78,72 +74,110 @@
         background-position: center;
         background-image: url("/doctorimage.jpg");
       }
-
       .doctor-info h2 {
-        font-size: 32px;
+        font-size: clamp(20px, 2.5vw, 30px);
         font-weight: 700;
         color: #001f4d;
       }
-
       .doctor-info p {
-        font-size: 24px;
+        font-size: clamp(18px, 2vw, 24px);
         font-weight: 600;
         color: #0055cc;
       }
-
+      .token-current,
+      .token-next {
+        color: white;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
       .token-current {
         background-color: #083860;
-        color: white;
-        padding: 50px 80px;
-        border-radius: 20px;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        flex: 1.5;
+        min-width: 280px;
+        max-width: 700px;
+        aspect-ratio: 1 / 0.7;
       }
-
-      .token-current h3 {
-        /* font-size: 26px; */
-        font-size: 35px;
-        text-transform: uppercase;
-        opacity: 0.9;
-      }
-
-      .token-current .number {
-        font-size: 250px;
-        font-weight: 900;
-        line-height: 1;
-        margin-top: 10px;
-      }
-
       .token-next {
         background-color: #0055cc;
-        color: white;
-        padding: 30px 50px;
-        border-radius: 20px;
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        flex: 1.2;
+        min-width: 250px;
+        max-width: 400px;
+        aspect-ratio: 1 / 0.8;
       }
-
+      .token-current h3,
       .token-next h3 {
-        /* font-size: 22px; */
-        font-size: 35px;
+        font-size: clamp(22px, 3vw, 35px);
         text-transform: uppercase;
         opacity: 0.9;
+        margin-bottom: 15px;
       }
-
+      .token-current .number {
+        font-size: clamp(100px, 14vw, 230px);
+        font-weight: 900;
+        line-height: 1;
+      }
       .token-next .number {
-        font-size: 170px;
+        font-size: clamp(70px, 10vw, 160px);
         font-weight: 800;
-        line-height: 1.1;
-        margin-top: 8px;
+        line-height: 1;
       }
-
       footer {
         text-align: center;
         background-color: #ffffff;
         color: #083860;
-        font-size: 22px;
+        font-size: clamp(16px, 2vw, 20px);
         font-weight: 600;
         padding: 15px;
         border-top: 2px solid #083860;
         letter-spacing: 0.5px;
+      }
+      @media (max-width: 992px) {
+        .main-display {
+          flex-direction: column;
+          gap: 40px;
+          padding: 30px 20px;
+        }
+        .token-current,
+        .token-next {
+          width: 60%;
+          aspect-ratio: 1 / 0.7;
+        }
+        .token-current .number {
+          font-size: clamp(80px, 20vw, 180px);
+        }
+
+        .token-next .number {
+          font-size: clamp(60px, 16vw, 130px);
+        }
+      }
+      @media (max-width: 576px) {
+        .logo h1 {
+          font-size: 26px;
+        }
+        .datetime {
+          font-size: 16px;
+          padding-right: 10px;
+        }
+        .token-current,
+        .token-next {
+          width: 50%;
+          padding: 25px 0;
+        }
+        .token-current .number {
+          font-size: clamp(70px, 25vw, 130px);
+        }
+        .token-next .number {
+          font-size: clamp(50px, 20vw, 100px);
+        }
+        .doctor-photo {
+          width: 100px;
+          height: 100px;
+        }
       }
     </style>
   </head>
@@ -154,27 +188,22 @@
       </div>
       <div class="datetime" id="datetime"></div>
     </header>
-
     <section class="main-display">
       <div class="doctor-info">
         <div class="doctor-photo"></div>
         <h2>Dr. Anitha Reddy</h2>
         <p>General Surgeon</p>
       </div>
-
       <div class="token-current">
         <h3>Current Token</h3>
         <div class="number" id="currentToken">-</div>
       </div>
-
       <div class="token-next">
         <h3>Next Token</h3>
         <div class="number" id="nextToken">-</div>
       </div>
     </section>
-
     <footer>Please wait for your token number.</footer>
-
     <script>
       function updateDateTime() {
         const now = new Date();

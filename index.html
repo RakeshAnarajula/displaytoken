@@ -1,175 +1,171 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>91CARE - Token Entry</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: "Gotham", sans-serif;
-      background-color: #f5f7ff !important;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      height: 100vh;
-    }
-
-    /* Header white, only 91.CARE has blue bg */
-    header {
-      width: 100%;
-      background-color: #ffffff;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    }
-
-    .logo {
-      background-color: #0030cc;
-      color: #ffffff;
-      padding: 8px 20px;
-    }
-
-    .logo h1 {
-      font-size: 34px;
-      font-weight: 800;
-      letter-spacing: 1px;
-    }
-
-    .datetime {
-      color: #083860;
-      font-size: 20px;
-      font-weight: 500;
-      padding-right: 20px;
-    }
-
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-    }
-
-    h2 {
-      color: #083860;
-      font-size: 32px;
-      margin-bottom: 30px;
-      text-align: center;
-    }
-
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>91CARE - Token Entry</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Gotham", sans-serif;
+    background-color: #f5f7ff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+      header {
+        width: 100%;
+        background-color: #ffffff;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+      .logo {
+        background-color: #0030cc;
+        color: #ffffff;
+        padding: 8px 20px;
+      }
+      .logo h1 {
+        font-size: 34px;
+        font-weight: 800;
+        letter-spacing: 1px;
+      }
+      .datetime {
+        color: #083860;
+        font-size: 20px;
+        font-weight: 500;
+        padding-right: 20px;
+        text-align: right;
+      }
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 40px 20px;
+  }
+  h2 {
+    color: #083860;
+    font-size: clamp(24px, 3vw, 32px);
+    margin-bottom: 30px;
+    text-align: center;
+  }
+  form {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+  }
+  label {
+    font-weight: 600;
+    color: #083860;
+    display: block;
+    margin-bottom: 8px;
+    font-size: clamp(16px, 2vw, 18px);
+  }
+  input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin-bottom: 20px;
+    font-size: clamp(16px, 2vw, 18px);
+    text-align: center;
+  }
+  button {
+    width: 100%;
+    background-color: #083860;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: clamp(16px, 2vw, 18px);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  button:hover {
+    background-color: #0055cc;
+  }
+  footer {
+    text-align: center;
+    background-color: #ffffff;
+    color: #083860;
+    font-size: clamp(16px, 2vw, 18px);
+    font-weight: 600;
+    padding: 10px;
+    border-top: 2px solid #083860;
+    width: 100%;
+  }
+  @media (max-width: 576px) {
     form {
-      background: white;
-      padding: 40px;
-      border-radius: 12px;
-      box-shadow: 0 8px 40px rgba(0,0,0,0.15);
-      width: 350px;
-      text-align: center;
+      padding: 30px 20px;
     }
-
-    label {
-      font-weight: 600;
-      color: #083860;
-      display: block;
-      margin-bottom: 8px;
-      font-size: 18px;
+    h2 {
+      font-size: clamp(20px, 4vw, 26px);
     }
-
-    input {
-      width: 100%;
-      padding: 12px;
-      border-radius: 6px;
-      border: 1px solid #ccc;
-      margin-bottom: 20px;
-      font-size: 18px;
-      text-align: center;
+    .logo h1 {
+      font-size: clamp(20px, 5vw, 26px);
     }
-
-    button {
-      width: 100%;
-      background-color: #083860;
-      color: white;
-      border: none;
-      padding: 12px;
-      font-size: 18px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: 0.3s;
+    .datetime {
+      font-size: clamp(14px, 3vw, 16px);
     }
-
-    button:hover {
-      background-color: #0055cc;
-    }
-
-    footer {
-      text-align: center;
-      background-color: #ffffff;
-      color: #083860;
-      font-size: 18px;
-      font-weight: 600;
-      padding: 10px;
-      border-top: 2px solid #083860;
-      width: 100%;
-    }
-  </style>
+  }
+</style>
 </head>
 <body>
-  <header>
-    <div class="logo">
-      <h1>91.CARE</h1>
-    </div>
-    <div class="datetime" id="datetime"></div>
-  </header>
-
-  <main>
-    <h2>Enter Token Number</h2>
-    <form id="tokenForm">
-      <label for="currentToken">Current Token Number:</label>
-      <input type="number" id="currentToken" min="1" placeholder="" required>
-      <button type="submit">Show on Display</button>
-    </form>
-  </main>
-
-  <footer>
-    Powered by 91.CARE
-  </footer>
-
-  <script>
-    function updateDateTime() {
-      const now = new Date();
-      const date = now.toLocaleDateString('en-IN', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric'
-      });
-      const time = now.toLocaleTimeString('en-US', {
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: true
-      });
-      document.getElementById('datetime').textContent = `${date} | ${time}`;
-    }
-
-    setInterval(updateDateTime, 1000);
-    updateDateTime();
-
-    document.getElementById("tokenForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-      const currentToken = parseInt(document.getElementById("currentToken").value);
-      const nextToken = currentToken + 1;
-      localStorage.setItem("currentToken", currentToken);
-      localStorage.setItem("nextToken", nextToken);
-      window.location.href = "display.html";
-    });
-  </script>
+<header>
+  <div class="logo">
+    <h1>91.CARE</h1>
+  </div>
+  <div class="datetime" id="datetime"></div>
+</header>
+<main>
+  <h2>Enter Token Number</h2>
+  <form id="tokenForm">
+    <label for="currentToken">Current Token Number:</label>
+    <input type="number" id="currentToken" min="1" placeholder="" required>
+    <button type="submit">Show on Display</button>
+  </form>
+</main>
+<footer>
+  Powered by 91.CARE
+</footer>
+<script>
+function updateDateTime() {
+  const now = new Date();
+  const date = now.toLocaleDateString('en-IN', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+  });
+  const time = now.toLocaleTimeString('en-US', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true
+  });
+  document.getElementById('datetime').textContent = `${date} | ${time}`;
+}
+setInterval(updateDateTime, 1000);
+updateDateTime();
+document.getElementById("tokenForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const currentToken = parseInt(document.getElementById("currentToken").value);
+  const nextToken = currentToken + 1;
+  localStorage.setItem("currentToken", currentToken);
+  localStorage.setItem("nextToken", nextToken);
+  window.location.href = "display.html";
+});
+</script>
 </body>
 </html>
